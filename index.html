@@ -177,28 +177,28 @@ function academicRecord(){
  return panel('Academic record',warn+tabs+tool(canAdd?btn('+ Add '+REC_TABS.find(t=>t[1]===k)[2].toLowerCase(),`editRecord('${k}')`,'primary'):'')+body)
 }
 // ===== UGC CAS: promotion rules, personal tracker, document checklist =====
-const CAS_LEVELS=[['L10','Assistant Professor (Level 10)'],['L11','Assistant Professor (Level 11)'],['L12','Assistant Professor (Level 12)'],['L13A','Associate Professor (Level 13A)']];
+const CAS_LEVELS=[['L10','Stage 1: Assistant Professor (Level 10)'],['L11','Stage 2: Assistant Professor (Level 11)'],['L12','Stage 3: Assistant Professor (Level 12)'],['L13A','Stage 4: Associate Professor (Level 13A)']];
 const CAS_QUAL=[['phd','Ph.D.'],['mphil','M.Phil. or professional PG degree (LL.M., M.Tech., etc.)'],['pg','PG degree only']];
 const CAS_STATUS=['Not started','Collected','Verified'];
 const CAS_RULES={
- L10:{title:'Assistant Professor: Level 10 to Level 11',years:q=>({phd:4,mphil:5,pg:6}[q]||6),needPhd:false,rows:[
+ L10:{title:'Stage 1 to Stage 2: Assistant Professor, Level 10 to Level 11',years:q=>({phd:4,mphil:5,pg:6}[q]||6),needPhd:false,rows:[
   ['Service','4 years with a Ph.D., 5 years with an M.Phil. or a professional PG degree, or 6 years with neither.'],
   ['Training','One 21-day orientation course, plus either one research methodology course or any two of: workshop, syllabus-upgradation workshop, teaching-learning-evaluation programme, technology programme, or FDP (each at least 5 days). A MOOC with e-certificate or e-content development can be used instead.'],
   ['Performance','"Satisfactory" or "good" annual performance assessment reports (APARs) in at least 3 of the last 4, 5 or 6 years, depending on your years of service.'],
   ['Committee','Screening-cum-evaluation committee.']]},
- L11:{title:'Assistant Professor: Level 11 to Level 12',years:()=>5,needPhd:false,rows:[
+ L11:{title:'Stage 2 to Stage 3: Assistant Professor, Level 11 to Level 12',years:()=>5,needPhd:false,rows:[
   ['Service','5 years at Level 11.'],
   ['Training','Any two qualifying courses in the last five years: research methodology course, workshop, FDP, etc. of at least 2 weeks (two 1-week courses can replace each 2-week course). A relevant MOOC, or e-content / MOOC contribution of at least 10 modules, also counts.'],
   ['Performance','"Satisfactory" or "good" APARs in at least 4 of the last 5 years.'],
   ['Committee','Screening-cum-evaluation committee.']]},
- L12:{title:'Assistant Professor (Level 12) to Associate Professor (Level 13A)',years:()=>3,needPhd:true,rows:[
+ L12:{title:'Stage 3 to Stage 4: Assistant Professor (Level 12) to Associate Professor (Level 13A)',years:()=>3,needPhd:true,rows:[
   ['Service','3 years at Level 12.'],
   ['Qualification','Ph.D. in a relevant or allied subject.'],
   ['Training','One qualifying course of at least 2 weeks (or two 1-week courses), or one MOOC with certification, or qualifying e-content / MOOC contributions.'],
   ['Performance','"Satisfactory" or "good" APARs in at least 2 of the last 3 years.'],
   ['Research','Check the research-score and publication requirement for this step in your university’s CAS circular (Appendix II, Table 2 of the Regulations). It was not confirmed here.'],
   ['Committee','Selection committee.']]},
- L13A:{title:'Associate Professor (Level 13A) to Professor (Level 14)',years:()=>3,needPhd:true,papers:10,rows:[
+ L13A:{title:'Stage 4 to Stage 5: Associate Professor (Level 13A) to Professor (Level 14)',years:()=>3,needPhd:true,papers:10,rows:[
   ['Service','3 years at Level 13A.'],
   ['Qualification','Ph.D. in a relevant or allied subject.'],
   ['Research','At least 10 publications in peer-reviewed, UGC-listed or UGC-CARE-listed journals, of which 3 are published during the assessment period. Minimum research score of 110 under Appendix II, Table 2 (colleges).'],
