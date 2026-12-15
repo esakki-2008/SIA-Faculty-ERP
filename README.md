@@ -13,3 +13,7 @@ Sign in as admin on the browser that holds the old data → **Settings → Impor
 
 ## Rebuilding the backend
 `supabase/` holds the Edge Function source. The database schema and policies were applied as the migration `sia_erp_schema_and_rls`.
+
+## Academic record (workshops, research papers, subjects taught)
+Faculty add their own workshops (attended / conducted), research papers and subjects taught per academic year under **Academic record**. HODs (own programmes), the principal and the admin can view them read-only.
+This needs one extra table. Run `supabase/records.sql` once in the Supabase SQL Editor (it is safe to run again). Until it is run, the page shows a notice and the rest of the app works as before.
